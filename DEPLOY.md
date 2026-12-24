@@ -1,7 +1,7 @@
 # Deploying to cPanel
 
 The site is deployed with cPanel's Git Version Control. `.cpanel.yml` copies the
-site files to `/home/smartco1/public_html`. There is no build step.
+site files to `/home/smartco1/smartcom.bd`. There is no build step.
 
 ## Deploying a change
 
@@ -13,15 +13,15 @@ A push to GitHub does not update the site until you do steps 2 and 3.
 
 ## Before the first deploy
 
-Back up `public_html` if it already contains a site. The deploy overwrites files
+Back up `/home/smartco1/smartcom.bd` if it already contains a site. The deploy overwrites files
 with the same name, including `.htaccess`. If the domain uses a different
 document root (see **cPanel → Domains**), change `DEPLOYPATH` in `.cpanel.yml`.
 
 ## Going live
 
-1. Cloudflare Turnstile: add the live domain to the widget's hostnames, or the
+1. Cloudflare Turnstile: add `smartcom.bd` to the widget's hostnames, or the
    contact form's security check will fail. Check Formspree's allowed domains too.
-2. Point the domain's DNS at the cPanel server.
+2. Point the DNS for `smartcom.bd` at the cPanel server.
 3. Once cPanel has issued the SSL certificate, turn on
    **cPanel → Domains → Force HTTPS Redirect**.
 4. When everything works, delete the Vercel project and `vercel.json`. Until then
