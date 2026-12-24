@@ -1,0 +1,8 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/smartco1/public_html
+    - /bin/mkdir -p $DEPLOYPATH
+    - /bin/cp -f .htaccess *.html *.css *.js $DEPLOYPATH/
+    - /bin/cp -Rf assets $DEPLOYPATH/
+    - if [ -d images ]; then /bin/cp -Rf images $DEPLOYPATH/; fi

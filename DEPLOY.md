@@ -1,27 +1,21 @@
 # Deploying to cPanel
 
-Every push to `main` uploads the site to cPanel over FTPS
-(`.github/workflows/deploy-cpanel.yml`). There is no build step.
+The site is deployed with cPanel's Git Version Control. `.cpanel.yml` copies the
+site files to `/home/smartco1/public_html`. There is no build step.
 
-## One-time setup
+## Deploying a change
 
-1. **Back up `public_html`** if it already contains a site. The deploy overwrites
-   files with the same name, including `.htaccess`.
-2. **cPanel → FTP Accounts**: create an account whose directory is exactly
-   `public_html` (cPanel pre-fills `public_html/<name>`; remove the last part).
-   For an addon domain, use that domain's document root instead.
-3. **GitHub → Settings → Secrets and variables → Actions**: add these secrets.
+1. Push or merge to `main` on GitHub.
+2. **cPanel → Git Version Control → Manage → Pull or Deploy**.
+3. Click **Update from Remote**, then **Deploy HEAD Commit**.
 
-   | Secret | Value |
-   | --- | --- |
-   | `CPANEL_FTP_HOST` | FTP server name from cPanel. It must match the server's TLS certificate, so if the upload fails on certificate verification, use the host's own server name (e.g. `server12.host.com`) |
-   | `CPANEL_FTP_USER` | Full FTP username, e.g. `deploy@example.com` |
-   | `CPANEL_FTP_PASSWORD` | That account's password |
+A push to GitHub does not update the site until you do steps 2 and 3.
 
-   If you use the main cPanel login instead, also add a *variable*
-   `CPANEL_FTP_DIR` set to `public_html`.
-4. **GitHub → Actions → Deploy to cPanel → Run workflow** (available once the
-   workflow is on `main`).
+## Before the first deploy
+
+Back up `public_html` if it already contains a site. The deploy overwrites files
+with the same name, including `.htaccess`. If the domain uses a different
+document root (see **cPanel → Domains**), change `DEPLOYPATH` in `.cpanel.yml`.
 
 ## Going live
 
@@ -36,6 +30,8 @@ Every push to `main` uploads the site to cPanel over FTPS
 
 ## Notes
 
+- Only `.html`, `.css` and `.js` files in the repo root, `.htaccess`, `assets/`
+  and `images/` are copied. Add anything else to `.cpanel.yml`.
 - Files deleted from the repo are not deleted from the server. Remove them in
   cPanel → File Manager.
 - The site must live at the root of a domain or subdomain, not in a subfolder.
