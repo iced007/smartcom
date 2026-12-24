@@ -1,0 +1,17 @@
+# Homepage (the site has no index.html)
+DirectoryIndex home.html
+
+ErrorDocument 404 /404.html
+
+Options -Indexes
+
+# Always revalidate, so a new deploy is visible immediately
+<IfModule mod_headers.c>
+  <FilesMatch "\.(html|css|js)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript image/svg+xml
+</IfModule>
